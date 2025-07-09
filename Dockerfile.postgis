@@ -1,0 +1,6 @@
+FROM kartoza/postgis:latest
+
+# Copy init script inside container at build time 
+COPY ./initdb/init.sql /docker-entrypoint-initdb.d/init.sql
+
+RUN chmod 755 /docker-entrypoint-initdb.d/init.sql
